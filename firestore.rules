@@ -1,0 +1,954 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Read-only non-PII connection check endpoint used only by testConnection() on startup
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Exact Firebase Authentication UID of the single authorized user ('samantha')
+    function adminUid() {
+      return 'VX25QiJsTyOdgqhjtdLeIlWQmDi2';
+    }
+
+    // Exact Firebase Authentication UID of the shared Council Officer account
+    function officerUid() {
+      return 'JSNHBxBRlxXWdQcdwYfctRF2du63';
+    }
+
+    // Exact Firebase Authentication UID of the shared Public View-Only account
+    function publicUid() {
+      return 'V7eVNfWVEoS9Dj2lkMs3JjgewWb2';
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn() && request.auth.uid == adminUid();
+    }
+
+    function isAuthorizedOfficer() {
+      return isSignedIn() && request.auth.uid == officerUid();
+    }
+
+    function isAuthorizedPublic() {
+      return isSignedIn() && request.auth.uid == publicUid();
+    }
+
+    function isAuthorizedReader() {
+      return isAuthorizedAdmin() || isAuthorizedOfficer() || isAuthorizedPublic();
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOptString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptBool(data, key) {
+      return !(key in data) || (data[key] is bool);
+    }
+
+    function isValidVoucher(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'voucherNumber',
+        'voucherDate',
+        'contractorCategory',
+        'contractorName',
+        'paymentParticulars',
+        'grossAmountInput',
+        'enableSscl',
+        'enableVat',
+        'taxBasis',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'isDemo',
+        'voucherNumber',
+        'voucherDate',
+        'chequeNumber',
+        'chequeDate',
+        'projectNumber',
+        'projectName',
+        'voteHead',
+        'objectCode',
+        'department',
+        'station',
+        'warrantRef',
+        'contractorCategory',
+        'contractorName',
+        'contractorAddress',
+        'contractorRegOrNic',
+        'contractorVatReg',
+        'paymentParticulars',
+        'lineItems',
+        'grossAmountInput',
+        'enableSscl',
+        'enableVat',
+        'taxBasis',
+        'retentionPercentInput',
+        'retentionAmountInput',
+        'additionalWithholdings',
+        'otherDeductionsInput',
+        'otherDeductionsLabel',
+        'reverseNotes',
+        'payeeReceiptName',
+        'stampDutyNote',
+        'expenditureHeadId',
+        'contractId',
+        'financialYear',
+        'paymentStatus',
+        'paidDate',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      isOptBool(data, 'isDemo') &&
+      data.voucherNumber is string && data.voucherNumber.size() <= 120 &&
+      data.voucherDate is string && data.voucherDate.size() <= 32 &&
+      isOptString(data, 'chequeNumber', 120) &&
+      isOptString(data, 'chequeDate', 32) &&
+      isOptString(data, 'projectNumber', 120) &&
+      isOptString(data, 'projectName', 300) &&
+      isOptString(data, 'voteHead', 300) &&
+      isOptString(data, 'objectCode', 80) &&
+      isOptString(data, 'department', 200) &&
+      isOptString(data, 'station', 200) &&
+      isOptString(data, 'warrantRef', 200) &&
+      data.contractorCategory in ['community_society', 'contractor_institution', 'individual_contractor', 'supplier'] &&
+      data.contractorName is string && data.contractorName.size() <= 300 &&
+      isOptString(data, 'contractorAddress', 500) &&
+      isOptString(data, 'contractorRegOrNic', 120) &&
+      isOptString(data, 'contractorVatReg', 120) &&
+      data.paymentParticulars is string && data.paymentParticulars.size() <= 5000 &&
+      (!('lineItems' in data) || (data.lineItems is list && data.lineItems.size() <= 100 && (data.lineItems.size() == 0 || data.lineItems[0] is map))) &&
+      data.grossAmountInput is string && data.grossAmountInput.size() <= 40 &&
+      data.enableSscl is bool &&
+      data.enableVat is bool &&
+      data.taxBasis in ['direct_on_gross', 'vat_on_gross_plus_sscl'] &&
+      isOptString(data, 'retentionPercentInput', 20) &&
+      isOptString(data, 'retentionAmountInput', 40) &&
+      (!('additionalWithholdings' in data) || (data.additionalWithholdings is list && data.additionalWithholdings.size() <= 50 && (data.additionalWithholdings.size() == 0 || data.additionalWithholdings[0] is map))) &&
+      isOptString(data, 'otherDeductionsInput', 40) &&
+      isOptString(data, 'otherDeductionsLabel', 200) &&
+      isOptString(data, 'reverseNotes', 2000) &&
+      isOptString(data, 'payeeReceiptName', 300) &&
+      isOptString(data, 'stampDutyNote', 300) &&
+      isOptString(data, 'expenditureHeadId', 128) &&
+      isOptString(data, 'contractId', 128) &&
+      isOptString(data, 'financialYear', 10) &&
+      (!('paymentStatus' in data) || data.paymentStatus in ['draft', 'paid', 'cancelled']) &&
+      isOptString(data, 'paidDate', 32) &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidLayoutConfig(data) {
+      return data.keys().hasAll([
+        'ownerId',
+        'printLanguage',
+        'printFontStyle',
+        'showFormBorders',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'formCodeSinhala',
+        'formCodeEnglish',
+        'councilNameSinhala',
+        'councilNameEnglish',
+        'departmentSinhala',
+        'departmentEnglish',
+        'printLanguage',
+        'printFontStyle',
+        'showFormBorders',
+        'marginTopMm',
+        'marginBottomMm',
+        'marginSideMm',
+        'frontHeadingSinhala',
+        'frontHeadingEnglish',
+        'frontCertificationTextSi',
+        'frontCertificationTextEn',
+        'frontSignatureLabels',
+        'reverseHeadingSinhala',
+        'reverseHeadingEnglish',
+        'reverseCertificationTextSi',
+        'reverseCertificationTextEn',
+        'reverseSignatureLabels',
+        'showReverseFrrNotice',
+        'showReversePayeeReceipt',
+        'showReverseTaxSchedule',
+        'showReverseVoteSummary',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      isOptString(data, 'formCodeSinhala', 120) &&
+      isOptString(data, 'formCodeEnglish', 120) &&
+      isOptString(data, 'councilNameSinhala', 200) &&
+      isOptString(data, 'councilNameEnglish', 200) &&
+      isOptString(data, 'departmentSinhala', 200) &&
+      isOptString(data, 'departmentEnglish', 200) &&
+      data.printLanguage in ['si', 'en', 'bilingual'] &&
+      data.printFontStyle in ['serif', 'sans'] &&
+      data.showFormBorders is bool &&
+      (!('marginTopMm' in data) || (data.marginTopMm is number && data.marginTopMm >= 0 && data.marginTopMm <= 50)) &&
+      (!('marginBottomMm' in data) || (data.marginBottomMm is number && data.marginBottomMm >= 0 && data.marginBottomMm <= 50)) &&
+      (!('marginSideMm' in data) || (data.marginSideMm is number && data.marginSideMm >= 0 && data.marginSideMm <= 50)) &&
+      isOptString(data, 'frontHeadingSinhala', 300) &&
+      isOptString(data, 'frontHeadingEnglish', 300) &&
+      isOptString(data, 'frontCertificationTextSi', 2000) &&
+      isOptString(data, 'frontCertificationTextEn', 2000) &&
+      (!('frontSignatureLabels' in data) || (data.frontSignatureLabels is list && data.frontSignatureLabels.size() <= 20 && (data.frontSignatureLabels.size() == 0 || data.frontSignatureLabels[0] is map))) &&
+      isOptString(data, 'reverseHeadingSinhala', 300) &&
+      isOptString(data, 'reverseHeadingEnglish', 300) &&
+      isOptString(data, 'reverseCertificationTextSi', 2000) &&
+      isOptString(data, 'reverseCertificationTextEn', 2000) &&
+      (!('reverseSignatureLabels' in data) || (data.reverseSignatureLabels is list && data.reverseSignatureLabels.size() <= 20 && (data.reverseSignatureLabels.size() == 0 || data.reverseSignatureLabels[0] is map))) &&
+      isOptBool(data, 'showReverseFrrNotice') &&
+      isOptBool(data, 'showReversePayeeReceipt') &&
+      isOptBool(data, 'showReverseTaxSchedule') &&
+      isOptBool(data, 'showReverseVoteSummary') &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidExpenditureHead(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'code',
+        'name',
+        'isActive',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'code',
+        'name',
+        'parentHeadId',
+        'notes',
+        'isActive',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.code is string && data.code.size() >= 1 && data.code.size() <= 80 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 300 &&
+      (!('parentHeadId' in data) || data.parentHeadId == null || (data.parentHeadId is string && data.parentHeadId.size() <= 128)) &&
+      isOptString(data, 'notes', 1000) &&
+      data.isActive is bool &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidAllocation(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'financialYear',
+        'expenditureHeadId',
+        'initialAllocationCents',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'financialYear',
+        'expenditureHeadId',
+        'initialAllocationCents',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.financialYear is string && data.financialYear.size() >= 4 && data.financialYear.size() <= 10 &&
+      data.expenditureHeadId is string && data.expenditureHeadId.size() >= 1 && data.expenditureHeadId.size() <= 128 &&
+      data.initialAllocationCents is int && data.initialAllocationCents >= 0 &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidBudgetTransaction(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'financialYear',
+        'expenditureHeadId',
+        'type',
+        'amountCents',
+        'date',
+        'description',
+        'createdAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'financialYear',
+        'expenditureHeadId',
+        'type',
+        'amountCents',
+        'date',
+        'description',
+        'voucherId',
+        'voucherNumber',
+        'contractId',
+        'transferId',
+        'counterpartyHeadId',
+        'createdAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.financialYear is string && data.financialYear.size() >= 4 && data.financialYear.size() <= 10 &&
+      data.expenditureHeadId is string && data.expenditureHeadId.size() >= 1 && data.expenditureHeadId.size() <= 128 &&
+      data.type in ['INITIAL_ALLOCATION_SET', 'ADDITIONAL_FUNDS', 'TRANSFER_OUT', 'TRANSFER_IN', 'VOUCHER_PAYMENT', 'VOUCHER_REVERSAL'] &&
+      data.amountCents is int && data.amountCents >= 0 &&
+      data.date is string && data.date.size() <= 32 &&
+      data.description is string && data.description.size() <= 1000 &&
+      isOptString(data, 'voucherId', 128) &&
+      isOptString(data, 'voucherNumber', 120) &&
+      isOptString(data, 'contractId', 128) &&
+      isOptString(data, 'transferId', 128) &&
+      isOptString(data, 'counterpartyHeadId', 128) &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidContractedProject(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'projectNumber',
+        'projectName',
+        'expenditureHeadId',
+        'financialYear',
+        'contractorName',
+        'contractAmountCents',
+        'contractDate',
+        'status',
+        'description',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'projectNumber',
+        'projectName',
+        'expenditureHeadId',
+        'financialYear',
+        'contractorName',
+        'contractAmountCents',
+        'contractDate',
+        'status',
+        'description',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.projectNumber is string && data.projectNumber.size() <= 120 &&
+      data.projectName is string && data.projectName.size() >= 1 && data.projectName.size() <= 300 &&
+      data.expenditureHeadId is string && data.expenditureHeadId.size() >= 1 && data.expenditureHeadId.size() <= 128 &&
+      data.financialYear is string && data.financialYear.size() >= 4 && data.financialYear.size() <= 10 &&
+      data.contractorName is string && data.contractorName.size() <= 300 &&
+      data.contractAmountCents is int && data.contractAmountCents >= 0 &&
+      data.contractDate is string && data.contractDate.size() <= 32 &&
+      data.status in ['active', 'completed', 'cancelled'] &&
+      data.description is string && data.description.size() <= 2000 &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidContractHistory(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'contractId',
+        'financialYear',
+        'expenditureHeadId',
+        'actionType',
+        'previousAmountCents',
+        'newAmountCents',
+        'deltaCommitmentCents',
+        'date',
+        'reason',
+        'createdAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'contractId',
+        'financialYear',
+        'expenditureHeadId',
+        'actionType',
+        'previousAmountCents',
+        'newAmountCents',
+        'deltaCommitmentCents',
+        'date',
+        'reason',
+        'createdAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.contractId is string && data.contractId.size() >= 1 && data.contractId.size() <= 128 &&
+      data.financialYear is string && data.financialYear.size() >= 4 && data.financialYear.size() <= 10 &&
+      data.expenditureHeadId is string && data.expenditureHeadId.size() >= 1 && data.expenditureHeadId.size() <= 128 &&
+      data.actionType in ['REGISTERED', 'AMOUNT_INCREASED', 'AMOUNT_DECREASED', 'CANCELLED', 'REACTIVATED', 'DETAILS_UPDATED'] &&
+      data.previousAmountCents is int && data.previousAmountCents >= 0 &&
+      data.newAmountCents is int && data.newAmountCents >= 0 &&
+      data.deltaCommitmentCents is int &&
+      data.date is string && data.date.size() <= 32 &&
+      data.reason is string && data.reason.size() <= 1000 &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidAppMetadata(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'status',
+        'migratedCount',
+        'excludedDemoCount',
+        'verifiedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'status',
+        'migratedCount',
+        'excludedDemoCount',
+        'verifiedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      docId == 'migration' &&
+      data.id == 'migration' &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.status in ['completed'] &&
+      data.migratedCount is int && data.migratedCount >= 0 &&
+      data.excludedDemoCount is int && data.excludedDemoCount >= 0 &&
+      data.verifiedAt is string && data.verifiedAt.size() >= 10 && data.verifiedAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidAgreement(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'fileNumber',
+        'agreementDate',
+        'financialYear',
+        'expenditureHeadId',
+        'projectNumber',
+        'projectName',
+        'contractorName',
+        'contractorAddress',
+        'contractAmountCents',
+        'commissionerName',
+        'commissionerPosition',
+        'status',
+        'createdAt',
+        'updatedAt',
+        'ownerId',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'contractId',
+        'fileNumber',
+        'agreementDate',
+        'financialYear',
+        'expenditureHeadId',
+        'projectNumber',
+        'projectName',
+        'contractorName',
+        'contractorAddress',
+        'contractAmountCents',
+        'maintenancePeriodMonths',
+        'maintenancePeriodDays',
+        'completionPeriodMonths',
+        'completionPeriodDays',
+        'commissionerName',
+        'commissionerPosition',
+        'status',
+        'signedDate',
+        'notes',
+        'amendments',
+        'createdAt',
+        'updatedAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.fileNumber is string && data.fileNumber.size() <= 120 &&
+      data.agreementDate is string && data.agreementDate.size() <= 32 &&
+      data.financialYear is string && data.financialYear.size() <= 10 &&
+      data.expenditureHeadId is string && data.expenditureHeadId.size() <= 128 &&
+      data.projectNumber is string && data.projectNumber.size() <= 120 &&
+      data.projectName is string && data.projectName.size() <= 300 &&
+      data.contractorName is string && data.contractorName.size() <= 300 &&
+      isOptString(data, 'contractorAddress', 500) &&
+      data.contractAmountCents is int && data.contractAmountCents >= 0 &&
+      isOptString(data, 'contractId', 128) &&
+      (!('maintenancePeriodMonths' in data) || (data.maintenancePeriodMonths is int && data.maintenancePeriodMonths >= 0)) &&
+      (!('maintenancePeriodDays' in data) || (data.maintenancePeriodDays is int && data.maintenancePeriodDays >= 0)) &&
+      (!('completionPeriodMonths' in data) || (data.completionPeriodMonths is int && data.completionPeriodMonths >= 0)) &&
+      (!('completionPeriodDays' in data) || (data.completionPeriodDays is int && data.completionPeriodDays >= 0)) &&
+      data.commissionerName is string && data.commissionerName.size() <= 200 &&
+      data.commissionerPosition is string && data.commissionerPosition.size() <= 200 &&
+      data.status in ['draft', 'signed', 'amended', 'terminated'] &&
+      isOptString(data, 'signedDate', 32) &&
+      isOptString(data, 'notes', 2000) &&
+      (!('amendments' in data) || (data.amendments is list && data.amendments.size() <= 100 && (data.amendments.size() == 0 || data.amendments[0] is map))) &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function sriLankaServerYearStr() {
+      return string((request.time + duration.time(5, 30, 0, 0)).year());
+    }
+
+    function isValidAgreementCounter(data) {
+      return data.keys().hasAll([
+        'ownerId',
+        'year',
+        'lastSequence',
+        'lastFileNumber',
+        'initialSetupDone',
+        'updatedAt',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'year',
+        'lastSequence',
+        'lastFileNumber',
+        'initialSetupDone',
+        'updatedAt',
+        'updatedAtServer'
+      ]) &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.year is string && data.year.size() == 4 && data.year.matches('^[0-9]{4}$') &&
+      data.lastSequence is int && data.lastSequence >= 0 &&
+      data.lastFileNumber is string && data.lastFileNumber.size() <= 120 &&
+      data.initialSetupDone is bool &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidAgreementAmendment(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'agreementId',
+        'originalFileNumber',
+        'amendmentNumber',
+        'amendmentDate',
+        'amendmentTime',
+        'description',
+        'reason',
+        'previousAmountCents',
+        'createdByUid',
+        'createdByEmail',
+        'createdByName',
+        'createdAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'agreementId',
+        'originalFileNumber',
+        'amendmentNumber',
+        'amendmentDate',
+        'amendmentTime',
+        'description',
+        'reason',
+        'previousAmountCents',
+        'revisedAmountCents',
+        'revisedCompletionMonths',
+        'revisedCompletionDays',
+        'revisedCompletionDate',
+        'createdByUid',
+        'createdByEmail',
+        'createdByName',
+        'createdAt',
+        'createdAtServer',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      data.agreementId is string && isValidId(data.agreementId) &&
+      data.originalFileNumber is string && data.originalFileNumber.size() >= 1 && data.originalFileNumber.size() <= 120 &&
+      data.amendmentNumber is string && data.amendmentNumber.size() >= 1 && data.amendmentNumber.size() <= 60 &&
+      data.amendmentDate is string && data.amendmentDate.size() >= 8 && data.amendmentDate.size() <= 32 &&
+      data.amendmentTime is string && data.amendmentTime.size() >= 5 && data.amendmentTime.size() <= 32 &&
+      data.description is string && data.description.size() >= 1 && data.description.size() <= 2000 &&
+      data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 2000 &&
+      data.previousAmountCents is int && data.previousAmountCents >= 0 &&
+      (!('revisedAmountCents' in data) || (data.revisedAmountCents is int && data.revisedAmountCents >= 0)) &&
+      (!('revisedCompletionMonths' in data) || (data.revisedCompletionMonths is int && data.revisedCompletionMonths >= 0)) &&
+      (!('revisedCompletionDays' in data) || (data.revisedCompletionDays is int && data.revisedCompletionDays >= 0)) &&
+      isOptString(data, 'revisedCompletionDate', 32) &&
+      data.createdByUid is string && data.createdByUid == adminUid() &&
+      data.createdByEmail is string && data.createdByEmail.size() <= 200 &&
+      data.createdByName is string && data.createdByName.size() <= 200 &&
+      data.createdAt is string && data.createdAt.size() <= 64 &&
+      data.createdAtServer is timestamp &&
+      data.updatedAtServer is timestamp;
+    }
+
+    function isValidAgreementSetting(data, docId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'updatedAt',
+        'updatedAtServer'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'commissionerName',
+        'commissionerPosition',
+        'updatedAt',
+        'updatedAtServer'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      data.ownerId is string &&
+      data.ownerId == adminUid() &&
+      isOptString(data, 'commissionerName', 200) &&
+      isOptString(data, 'commissionerPosition', 200) &&
+      data.updatedAt is string && data.updatedAt.size() <= 64 &&
+      data.updatedAtServer is timestamp;
+    }
+
+    match /vouchers/{voucherId} {
+      allow get: if isAuthorizedReader() && isValidId(voucherId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(voucherId) && isValidVoucher(incoming(), voucherId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() && isValidId(voucherId) && isValidVoucher(incoming(), voucherId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'isDemo', 'voucherNumber', 'voucherDate', 'chequeNumber', 'chequeDate',
+          'projectNumber', 'projectName', 'voteHead', 'objectCode', 'department',
+          'station', 'warrantRef', 'contractorCategory', 'contractorName',
+          'contractorAddress', 'contractorRegOrNic', 'contractorVatReg',
+          'paymentParticulars', 'lineItems', 'grossAmountInput', 'enableSscl',
+          'enableVat', 'taxBasis', 'retentionPercentInput', 'retentionAmountInput',
+          'additionalWithholdings', 'otherDeductionsInput', 'otherDeductionsLabel',
+          'reverseNotes', 'payeeReceiptName', 'stampDutyNote', 'expenditureHeadId',
+          'contractId', 'financialYear', 'paymentStatus', 'paidDate', 'updatedAt',
+          'updatedAtServer'
+        ]);
+      allow delete: if isAuthorizedAdmin() && isValidId(voucherId);
+    }
+
+    match /layoutConfigs/{configId} {
+      allow get: if isAuthorizedReader() && isValidId(configId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(configId) && isValidLayoutConfig(incoming()) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() && isValidId(configId) && isValidLayoutConfig(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'formCodeSinhala', 'formCodeEnglish', 'councilNameSinhala', 'councilNameEnglish',
+          'departmentSinhala', 'departmentEnglish', 'printLanguage', 'printFontStyle',
+          'showFormBorders', 'marginTopMm', 'marginBottomMm', 'marginSideMm',
+          'frontHeadingSinhala', 'frontHeadingEnglish', 'frontCertificationTextSi',
+          'frontCertificationTextEn', 'frontSignatureLabels', 'reverseHeadingSinhala',
+          'reverseHeadingEnglish', 'reverseCertificationTextSi', 'reverseCertificationTextEn',
+          'reverseSignatureLabels', 'showReverseFrrNotice', 'showReversePayeeReceipt',
+          'showReverseTaxSchedule', 'showReverseVoteSummary', 'updatedAtServer'
+        ]);
+      allow delete: if false;
+    }
+
+    match /expenditureHeads/{headId} {
+      allow get: if isAuthorizedReader() && isValidId(headId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(headId) && isValidExpenditureHead(incoming(), headId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() && isValidId(headId) && isValidExpenditureHead(incoming(), headId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'name', 'parentHeadId', 'notes', 'isActive', 'updatedAt', 'updatedAtServer'
+        ]);
+      allow delete: if false;
+    }
+
+    match /annualAllocations/{allocationId} {
+      allow get: if isAuthorizedReader() && isValidId(allocationId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(allocationId) && isValidAllocation(incoming(), allocationId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() && isValidId(allocationId) && isValidAllocation(incoming(), allocationId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().financialYear == existing().financialYear &&
+        incoming().expenditureHeadId == existing().expenditureHeadId &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'initialAllocationCents', 'updatedAt', 'updatedAtServer'
+        ]);
+      allow delete: if false;
+    }
+
+    match /budgetTransactions/{txId} {
+      allow get: if isAuthorizedReader() && isValidId(txId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(txId) && isValidBudgetTransaction(incoming(), txId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update, delete: if false;
+    }
+
+    match /contractedProjects/{contractId} {
+      allow get: if isAuthorizedReader() && isValidId(contractId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(contractId) && isValidContractedProject(incoming(), contractId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() && isValidId(contractId) && isValidContractedProject(incoming(), contractId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'projectNumber', 'projectName', 'expenditureHeadId', 'financialYear',
+          'contractorName', 'contractAmountCents', 'contractDate', 'status',
+          'description', 'updatedAt', 'updatedAtServer'
+        ]);
+      allow delete: if false;
+    }
+
+    match /contractHistory/{historyId} {
+      allow get: if isAuthorizedReader() && isValidId(historyId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(historyId) && isValidContractHistory(incoming(), historyId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update, delete: if false;
+    }
+
+    match /appMetadata/{metaId} {
+      allow get: if isAuthorizedReader() && isValidId(metaId) && metaId == 'migration' && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() && isValidId(metaId) && metaId == 'migration' && isValidAppMetadata(incoming(), metaId) && incoming().createdAtServer == request.time && incoming().updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() && isValidId(metaId) && metaId == 'migration' && isValidAppMetadata(incoming(), metaId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'migratedCount', 'excludedDemoCount', 'verifiedAt', 'updatedAtServer'
+        ]);
+      allow delete: if false;
+    }
+
+    match /agreements/{agreementId} {
+      allow get: if isAuthorizedReader() && isValidId(agreementId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() &&
+        isValidId(agreementId) &&
+        isValidAgreement(incoming(), agreementId) &&
+        incoming().status == 'draft' &&
+        incoming().financialYear == sriLankaServerYearStr() &&
+        incoming().fileNumber.matches('^AMC/DD/2/1/6/1/[1-9][0-9]*/[0-9]{4}$') &&
+        incoming().fileNumber.split('/')[7] == incoming().financialYear &&
+        incoming().createdAtServer == request.time &&
+        incoming().updatedAtServer == request.time &&
+        getAfter(/databases/$(database)/documents/agreementCounters/$(adminUid() + '_' + incoming().financialYear)).data.lastFileNumber == incoming().fileNumber &&
+        getAfter(/databases/$(database)/documents/agreementCounters/$(adminUid() + '_' + incoming().financialYear)).data.updatedAtServer == request.time &&
+        getAfter(/databases/$(database)/documents/agreementCounters/$(adminUid() + '_' + incoming().financialYear + '_seq_' + incoming().fileNumber.split('/')[6])).data.lastFileNumber == incoming().fileNumber &&
+        getAfter(/databases/$(database)/documents/agreementCounters/$(adminUid() + '_' + incoming().financialYear + '_seq_' + incoming().fileNumber.split('/')[6])).data.updatedAtServer == request.time;
+      allow update: if isAuthorizedAdmin() &&
+        isValidId(agreementId) &&
+        isValidAgreement(incoming(), agreementId) &&
+        existing().status == 'draft' &&
+        incoming().status in ['draft', 'signed'] &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().fileNumber == existing().fileNumber &&
+        incoming().financialYear == existing().financialYear &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().createdAtServer == existing().createdAtServer &&
+        incoming().updatedAtServer == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'contractId', 'agreementDate', 'expenditureHeadId', 'projectNumber',
+          'projectName', 'contractorName', 'contractorAddress', 'contractAmountCents',
+          'maintenancePeriodMonths', 'maintenancePeriodDays', 'completionPeriodMonths',
+          'completionPeriodDays', 'commissionerName', 'commissionerPosition', 'status',
+          'signedDate', 'notes', 'updatedAt', 'updatedAtServer'
+        ]);
+      allow delete: if isAuthorizedAdmin() && isValidId(agreementId) && resource != null && existing().status == 'draft';
+    }
+
+    match /agreementCounters/{counterId} {
+      allow get: if isAuthorizedAdmin() && isValidId(counterId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedAdmin() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() &&
+        isValidId(counterId) &&
+        isValidAgreementCounter(incoming()) &&
+        incoming().year == sriLankaServerYearStr() &&
+        incoming().initialSetupDone == true &&
+        incoming().updatedAtServer == request.time &&
+        (
+          (
+            counterId == adminUid() + '_' + incoming().year &&
+            (
+              (incoming().lastFileNumber == '' && incoming().lastSequence >= 0) ||
+              (incoming().lastSequence >= 1 && incoming().lastFileNumber == 'AMC/DD/2/1/6/1/' + string(incoming().lastSequence) + '/' + incoming().year)
+            )
+          ) ||
+          (
+            counterId == adminUid() + '_' + incoming().year + '_seq_' + string(incoming().lastSequence) &&
+            incoming().lastSequence >= 1 &&
+            incoming().lastFileNumber == 'AMC/DD/2/1/6/1/' + string(incoming().lastSequence) + '/' + incoming().year
+          )
+        );
+      allow update: if isAuthorizedAdmin() &&
+        isValidId(counterId) &&
+        isValidAgreementCounter(incoming()) &&
+        counterId == adminUid() + '_' + existing().year &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().year == existing().year &&
+        incoming().year == sriLankaServerYearStr() &&
+        incoming().initialSetupDone == true &&
+        incoming().updatedAtServer == request.time &&
+        (
+          (incoming().lastFileNumber == '' && incoming().lastSequence >= 0) ||
+          (incoming().lastSequence >= 1 && incoming().lastFileNumber == 'AMC/DD/2/1/6/1/' + string(incoming().lastSequence) + '/' + existing().year)
+        ) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'ownerId', 'year', 'lastSequence', 'lastFileNumber', 'initialSetupDone', 'updatedAt', 'updatedAtServer'
+        ]);
+      allow delete: if false;
+    }
+
+    match /agreementAmendments/{amendmentId} {
+      allow get: if isAuthorizedReader() && isValidId(amendmentId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create: if isAuthorizedAdmin() &&
+        isValidId(amendmentId) &&
+        isValidAgreementAmendment(incoming(), amendmentId) &&
+        incoming().createdAtServer == request.time &&
+        incoming().updatedAtServer == request.time &&
+        exists(/databases/$(database)/documents/agreements/$(incoming().agreementId)) &&
+        get(/databases/$(database)/documents/agreements/$(incoming().agreementId)).data.ownerId == adminUid() &&
+        get(/databases/$(database)/documents/agreements/$(incoming().agreementId)).data.status in ['signed', 'amended'];
+      allow update, delete: if false;
+    }
+
+    match /agreementSettings/{settingId} {
+      allow get: if isAuthorizedReader() && isValidId(settingId) && settingId in ['commissioner', 'serverClock'] && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create, update: if isAuthorizedAdmin() &&
+        isValidId(settingId) &&
+        settingId in ['commissioner', 'serverClock'] &&
+        isValidAgreementSetting(incoming(), settingId) &&
+        incoming().updatedAtServer == request.time;
+      allow delete: if false;
+    }
+
+    match /agreementPdfs/{pdfId} {
+      allow get: if isAuthorizedReader() && isValidId(pdfId) && (resource == null || resource.data.ownerId == adminUid());
+      allow list: if isAuthorizedReader() && resource.data.ownerId == adminUid();
+      allow create, update: if isAuthorizedAdmin() &&
+        isValidId(pdfId) &&
+        incoming().ownerId == adminUid() &&
+        incoming().agreementId is string &&
+        incoming().fileName is string && incoming().fileName.size() <= 250 &&
+        incoming().fileSize is int && incoming().fileSize > 0 && incoming().fileSize <= 716800 &&
+        incoming().fileData is string && incoming().fileData.size() <= 980000;
+      allow delete: if isAuthorizedAdmin() && isValidId(pdfId) && resource != null && resource.data.ownerId == adminUid();
+    }
+  }
+}

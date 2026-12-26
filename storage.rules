@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function adminUid() {
+      return 'VX25QiJsTyOdgqhjtdLeIlWQmDi2';
+    }
+
+    function officerUid() {
+      return 'JSNHBxBRlxXWdQcdwYfctRF2du63';
+    }
+
+    function publicUid() {
+      return 'V7eVNfWVEoS9Dj2lkMs3JjgewWb2';
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedReader() {
+      return isSignedIn() && (request.auth.uid == adminUid() || request.auth.uid == officerUid() || request.auth.uid == publicUid());
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn() && request.auth.uid == adminUid();
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Authorized Council attachments and documents storage path
+    match /council_docs/{allPaths=**} {
+      allow read: if isAuthorizedReader();
+      allow write: if isAuthorizedAdmin();
+    }
+  }
+}

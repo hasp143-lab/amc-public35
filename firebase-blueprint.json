@@ -1,0 +1,447 @@
+{
+  "entities": {
+    "VoucherRecord": {
+      "title": "Public 35 Payment Voucher",
+      "description": "General 35 payment voucher record for Anuradhapura Municipal Council",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "voucherNumber": { "type": "string", "maxLength": 120 },
+        "voucherDate": { "type": "string", "maxLength": 32 },
+        "chequeNumber": { "type": "string", "maxLength": 120 },
+        "chequeDate": { "type": "string", "maxLength": 32 },
+        "projectNumber": { "type": "string", "maxLength": 120 },
+        "projectName": { "type": "string", "maxLength": 300 },
+        "voteHead": { "type": "string", "maxLength": 300 },
+        "objectCode": { "type": "string", "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 200 },
+        "station": { "type": "string", "maxLength": 200 },
+        "warrantRef": { "type": "string", "maxLength": 200 },
+        "contractorCategory": {
+          "type": "string",
+          "enum": ["community_society", "contractor_institution", "individual_contractor", "supplier"]
+        },
+        "contractorName": { "type": "string", "maxLength": 300 },
+        "contractorAddress": { "type": "string", "maxLength": 500 },
+        "contractorRegOrNic": { "type": "string", "maxLength": 120 },
+        "contractorVatReg": { "type": "string", "maxLength": 120 },
+        "paymentParticulars": { "type": "string", "maxLength": 5000 },
+        "lineItems": { "type": "array" },
+        "grossAmountInput": { "type": "string", "maxLength": 40 },
+        "enableSscl": { "type": "boolean" },
+        "enableVat": { "type": "boolean" },
+        "taxBasis": {
+          "type": "string",
+          "enum": ["direct_on_gross", "vat_on_gross_plus_sscl"]
+        },
+        "retentionPercentInput": { "type": "string", "maxLength": 20 },
+        "retentionAmountInput": { "type": "string", "maxLength": 40 },
+        "additionalWithholdings": { "type": "array" },
+        "otherDeductionsInput": { "type": "string", "maxLength": 40 },
+        "otherDeductionsLabel": { "type": "string", "maxLength": 200 },
+        "reverseNotes": { "type": "string", "maxLength": 2000 },
+        "payeeReceiptName": { "type": "string", "maxLength": 300 },
+        "stampDutyNote": { "type": "string", "maxLength": 300 },
+        "expenditureHeadId": { "type": "string", "maxLength": 128 },
+        "contractId": { "type": "string", "maxLength": 128 },
+        "financialYear": { "type": "string", "maxLength": 10 },
+        "paymentStatus": { "type": "string", "enum": ["draft", "paid", "cancelled"] },
+        "paidDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "voucherNumber",
+        "voucherDate",
+        "contractorCategory",
+        "contractorName",
+        "paymentParticulars",
+        "grossAmountInput",
+        "enableSscl",
+        "enableVat",
+        "taxBasis",
+        "createdAt",
+        "updatedAt",
+        "createdAtServer",
+        "updatedAtServer"
+      ]
+    },
+    "LayoutConfig": {
+      "title": "General 35 Layout Configuration",
+      "description": "General 35 print layout configuration document",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "formCodeSinhala": { "type": "string", "maxLength": 120 },
+        "formCodeEnglish": { "type": "string", "maxLength": 120 },
+        "councilNameSinhala": { "type": "string", "maxLength": 200 },
+        "councilNameEnglish": { "type": "string", "maxLength": 200 },
+        "departmentSinhala": { "type": "string", "maxLength": 200 },
+        "departmentEnglish": { "type": "string", "maxLength": 200 },
+        "printLanguage": { "type": "string", "enum": ["si", "en", "bilingual"] },
+        "printFontStyle": { "type": "string", "enum": ["serif", "sans"] },
+        "showFormBorders": { "type": "boolean" },
+        "marginTopMm": { "type": "number" },
+        "marginBottomMm": { "type": "number" },
+        "marginSideMm": { "type": "number" },
+        "frontHeadingSinhala": { "type": "string", "maxLength": 300 },
+        "frontHeadingEnglish": { "type": "string", "maxLength": 300 },
+        "frontCertificationTextSi": { "type": "string", "maxLength": 2000 },
+        "frontCertificationTextEn": { "type": "string", "maxLength": 2000 },
+        "frontSignatureLabels": { "type": "array" },
+        "reverseHeadingSinhala": { "type": "string", "maxLength": 300 },
+        "reverseHeadingEnglish": { "type": "string", "maxLength": 300 },
+        "reverseCertificationTextSi": { "type": "string", "maxLength": 2000 },
+        "reverseCertificationTextEn": { "type": "string", "maxLength": 2000 },
+        "reverseSignatureLabels": { "type": "array" },
+        "showReverseFrrNotice": { "type": "boolean" },
+        "showReversePayeeReceipt": { "type": "boolean" },
+        "showReverseTaxSchedule": { "type": "boolean" },
+        "showReverseVoteSummary": { "type": "boolean" },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "printLanguage", "printFontStyle", "showFormBorders", "createdAtServer", "updatedAtServer"]
+    },
+    "ExpenditureHead": {
+      "title": "Expenditure Head",
+      "description": "Manual municipal expenditure head or sub-head",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 300 },
+        "parentHeadId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "code", "name", "isActive", "createdAt", "updatedAt", "createdAtServer", "updatedAtServer"]
+    },
+    "AnnualBudgetAllocation": {
+      "title": "Annual Budget Allocation",
+      "description": "Initial annual budget allocation for an expenditure head and financial year",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "financialYear": { "type": "string", "maxLength": 10 },
+        "expenditureHeadId": { "type": "string", "maxLength": 128 },
+        "initialAllocationCents": { "type": "integer" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "financialYear", "expenditureHeadId", "initialAllocationCents", "createdAt", "updatedAt", "createdAtServer", "updatedAtServer"]
+    },
+    "BudgetTransaction": {
+      "title": "Budget Ledger Transaction",
+      "description": "Immutable budget transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "financialYear": { "type": "string", "maxLength": 10 },
+        "expenditureHeadId": { "type": "string", "maxLength": 128 },
+        "type": {
+          "type": "string",
+          "enum": ["INITIAL_ALLOCATION_SET", "ADDITIONAL_FUNDS", "TRANSFER_OUT", "TRANSFER_IN", "VOUCHER_PAYMENT", "VOUCHER_REVERSAL"]
+        },
+        "amountCents": { "type": "integer" },
+        "date": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "voucherId": { "type": "string", "maxLength": 128 },
+        "voucherNumber": { "type": "string", "maxLength": 120 },
+        "contractId": { "type": "string", "maxLength": 128 },
+        "transferId": { "type": "string", "maxLength": 128 },
+        "counterpartyHeadId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "financialYear", "expenditureHeadId", "type", "amountCents", "date", "createdAt", "createdAtServer", "updatedAtServer"]
+    },
+    "ContractedProject": {
+      "title": "Contracted Project",
+      "description": "Contracted project commitment linked to an expenditure head and financial year",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "projectNumber": { "type": "string", "maxLength": 120 },
+        "projectName": { "type": "string", "maxLength": 300 },
+        "expenditureHeadId": { "type": "string", "maxLength": 128 },
+        "financialYear": { "type": "string", "maxLength": 10 },
+        "contractorName": { "type": "string", "maxLength": 300 },
+        "contractAmountCents": { "type": "integer" },
+        "contractDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "completed", "cancelled"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectName", "expenditureHeadId", "financialYear", "contractAmountCents", "contractDate", "status", "createdAt", "updatedAt", "createdAtServer", "updatedAtServer"]
+    },
+    "ContractHistoryEntry": {
+      "title": "Contract Adjustment History",
+      "description": "Immutable contract adjustment and cancellation log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "contractId": { "type": "string", "maxLength": 128 },
+        "financialYear": { "type": "string", "maxLength": 10 },
+        "expenditureHeadId": { "type": "string", "maxLength": 128 },
+        "actionType": {
+          "type": "string",
+          "enum": ["REGISTERED", "AMOUNT_INCREASED", "AMOUNT_DECREASED", "CANCELLED", "REACTIVATED", "DETAILS_UPDATED"]
+        },
+        "previousAmountCents": { "type": "integer" },
+        "newAmountCents": { "type": "integer" },
+        "deltaCommitmentCents": { "type": "integer" },
+        "date": { "type": "string", "maxLength": 32 },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "contractId", "financialYear", "expenditureHeadId", "actionType", "previousAmountCents", "newAmountCents", "deltaCommitmentCents", "date", "createdAt", "createdAtServer", "updatedAtServer"]
+    },
+    "AppMetadata": {
+      "title": "Application Migration Metadata",
+      "description": "Single-user migration completion and verification state document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["completed"] },
+        "migratedCount": { "type": "integer" },
+        "excludedDemoCount": { "type": "integer" },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "status",
+        "migratedCount",
+        "excludedDemoCount",
+        "verifiedAt",
+        "createdAtServer",
+        "updatedAtServer"
+      ]
+    },
+    "Agreement": {
+      "title": "Public 35 Contract Agreement",
+      "description": "Six-page Sinhala contract agreement record for Anuradhapura Municipal Council",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "contractId": { "type": "string", "maxLength": 128 },
+        "fileNumber": { "type": "string", "maxLength": 120 },
+        "agreementDate": { "type": "string", "maxLength": 32 },
+        "financialYear": { "type": "string", "maxLength": 10 },
+        "expenditureHeadId": { "type": "string", "maxLength": 128 },
+        "projectNumber": { "type": "string", "maxLength": 120 },
+        "projectName": { "type": "string", "maxLength": 300 },
+        "contractorName": { "type": "string", "maxLength": 300 },
+        "contractorAddress": { "type": "string", "maxLength": 500 },
+        "contractAmountCents": { "type": "integer" },
+        "maintenancePeriodMonths": { "type": "integer" },
+        "maintenancePeriodDays": { "type": "integer" },
+        "completionPeriodMonths": { "type": "integer" },
+        "completionPeriodDays": { "type": "integer" },
+        "commissionerName": { "type": "string", "maxLength": 200 },
+        "commissionerPosition": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "signed", "amended", "terminated"] },
+        "signedDate": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "amendments": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fileNumber",
+        "agreementDate",
+        "financialYear",
+        "expenditureHeadId",
+        "projectNumber",
+        "projectName",
+        "contractorName",
+        "contractorAddress",
+        "contractAmountCents",
+        "commissionerName",
+        "commissionerPosition",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "createdAtServer",
+        "updatedAtServer"
+      ]
+    },
+    "AgreementCounter": {
+      "title": "Agreement File Number Counter",
+      "description": "Per-year sequence counter and per-sequence lock records for AMC/DD/2/1/6/1/N/YYYY file numbers",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "year": { "type": "string", "maxLength": 10 },
+        "lastSequence": { "type": "integer" },
+        "lastFileNumber": { "type": "string", "maxLength": 120 },
+        "initialSetupDone": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "year", "lastSequence", "lastFileNumber", "initialSetupDone", "updatedAt", "updatedAtServer"]
+    },
+    "AgreementAmendment": {
+      "title": "Agreement Amendment Record",
+      "description": "Immutable amendment addendum linked to a signed original agreement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "agreementId": { "type": "string", "maxLength": 128 },
+        "originalFileNumber": { "type": "string", "maxLength": 120 },
+        "amendmentNumber": { "type": "string", "maxLength": 60 },
+        "amendmentDate": { "type": "string", "maxLength": 32 },
+        "amendmentTime": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "reason": { "type": "string", "maxLength": 2000 },
+        "previousAmountCents": { "type": "integer" },
+        "revisedAmountCents": { "type": "integer" },
+        "revisedCompletionMonths": { "type": "integer" },
+        "revisedCompletionDays": { "type": "integer" },
+        "revisedCompletionDate": { "type": "string", "maxLength": 32 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByEmail": { "type": "string", "maxLength": 200 },
+        "createdByName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdAtServer": { "type": "string", "format": "date-time" },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "agreementId",
+        "originalFileNumber",
+        "amendmentNumber",
+        "amendmentDate",
+        "amendmentTime",
+        "description",
+        "reason",
+        "previousAmountCents",
+        "createdByUid",
+        "createdByEmail",
+        "createdByName",
+        "createdAt",
+        "createdAtServer",
+        "updatedAtServer"
+      ]
+    },
+    "AgreementSetting": {
+      "title": "Agreement Module Settings",
+      "description": "Commissioner snapshot default settings and server clock probe",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "commissionerName": { "type": "string", "maxLength": 200 },
+        "commissionerPosition": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedAtServer": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "updatedAt", "updatedAtServer"]
+    },
+    "AgreementPdf": {
+      "title": "Signed Agreement PDF Record",
+      "description": "Base64-encoded signed agreement PDF stored in Firestore (max 700 KB raw / 980,000 Base64 chars) with SHA-256 checksum",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "agreementId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 250 },
+        "fileSize": { "type": "integer" },
+        "fileData": { "type": "string", "maxLength": 980000 },
+        "checksumSha256": { "type": "string", "maxLength": 128 },
+        "uploadedAt": { "type": "string", "maxLength": 64 },
+        "uploadedBy": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["id", "ownerId", "agreementId", "fileName", "fileSize", "fileData"]
+    }
+  },
+  "firestore": {
+    "/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/VoucherRecord" },
+      "description": "Public 35 payment vouchers owned by the single authorized user"
+    },
+    "/layoutConfigs/{configId}": {
+      "schema": { "$ref": "#/entities/LayoutConfig" },
+      "description": "General 35 layout settings owned by the single authorized user"
+    },
+    "/expenditureHeads/{headId}": {
+      "schema": { "$ref": "#/entities/ExpenditureHead" },
+      "description": "Expenditure heads and sub-heads"
+    },
+    "/annualAllocations/{allocationId}": {
+      "schema": { "$ref": "#/entities/AnnualBudgetAllocation" },
+      "description": "Annual budget allocations"
+    },
+    "/budgetTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/BudgetTransaction" },
+      "description": "Permanent budget ledger transactions"
+    },
+    "/contractedProjects/{contractId}": {
+      "schema": { "$ref": "#/entities/ContractedProject" },
+      "description": "Contracted projects & committed budget records"
+    },
+    "/contractHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/ContractHistoryEntry" },
+      "description": "Immutable contract adjustment and cancellation history"
+    },
+    "/appMetadata/{metaId}": {
+      "schema": { "$ref": "#/entities/AppMetadata" },
+      "description": "Single-user migration completion status metadata locked to authorized UID"
+    },
+    "/agreements/{agreementId}": {
+      "schema": { "$ref": "#/entities/Agreement" },
+      "description": "Contract agreements owned by the single authorized admin and readable by officers"
+    },
+    "/agreementCounters/{counterId}": {
+      "schema": { "$ref": "#/entities/AgreementCounter" },
+      "description": "Annual sequence counters for agreement file numbering"
+    },
+    "/agreementAmendments/{amendmentId}": {
+      "schema": { "$ref": "#/entities/AgreementAmendment" },
+      "description": "Immutable amendment addenda linked to signed original agreements"
+    },
+    "/agreementSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AgreementSetting" },
+      "description": "Commissioner settings and server time verification document"
+    },
+    "/agreementPdfs/{pdfId}": {
+      "schema": { "$ref": "#/entities/AgreementPdf" },
+      "description": "Signed agreement PDF binaries stored as Base64 strings with SHA-256 verification"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Public 35 Voucher Management System",
+  "description": "General 35 payment voucher management, accurate LKR tax/retention calculations, Sinhala number-to-words conversion, and A4 front/reverse printing for Anuradhapura Municipal Council, Sri Lanka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

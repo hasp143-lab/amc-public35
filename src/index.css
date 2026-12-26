@@ -1,0 +1,541 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Noto Sans Sinhala', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif-si: 'Noto Serif Sinhala', 'Noto Sans Sinhala', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+.font-sinhala-serif {
+  font-family: var(--font-serif-si);
+}
+
+.font-sinhala-sans {
+  font-family: var(--font-sans);
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-400-sinhala.woff2') format('woff2');
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-500-sinhala.woff2') format('woff2');
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-600-sinhala.woff2') format('woff2');
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-700-sinhala.woff2') format('woff2');
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
+@font-face {
+  font-family: 'Abhaya Libre';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/abhaya-libre-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'AMALEE';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/AMALEE.TTF') format('truetype');
+}
+
+@font-face {
+  font-family: 'AM_Amalee';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/am_amaleethin.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'AM_Amalee Thin';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/am_amaleethin.ttf') format('truetype');
+}
+
+/* Official Google Fonts Noto Sans Sinhala (SIL OFL 1.1 - /fonts/NotoSansSinhala-OFL-1.1.txt; variable wght 100..900) */
+@font-face {
+  font-family: 'Noto Sans Sinhala';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/noto-sans-sinhala-sinhala.woff2') format('woff2');
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
+@font-face {
+  font-family: 'Noto Sans Sinhala';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/noto-sans-sinhala-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans Sinhala';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/noto-sans-sinhala-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.agreement-a4-page {
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-agreement-sinhala {
+  font-family: 'Abhaya Libre', 'Iskoola Pota', 'Noto Serif Sinhala', serif;
+  font-size: 13.2px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.33;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Admin-only Agreement PDF Font Family Overrides (compose with .agreement-fs-* and preserve line-height: 1.33) */
+.agreement-a4-page.agreement-font-iskoola {
+  font-family: 'Iskoola Pota', 'Noto Serif Sinhala', serif;
+}
+
+.agreement-a4-page.agreement-font-noto-sans-sinhala {
+  font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Legacy AMALEE fonts apply strictly to converted Sinhala runs; English, digits & punctuation keep Unicode/Latin font */
+.agreement-a4-page.agreement-font-amalee .font-agreement-amalee-run {
+  font-family: 'AMALEE', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.agreement-a4-page.agreement-font-amalee-thin .font-agreement-amalee-run {
+  font-family: 'AM_Amalee', 'AM_Amalee Thin', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.agreement-a4-page .font-agreement-latin-run {
+  font-family: 'Abhaya Libre', 'Noto Serif Sinhala', serif;
+}
+
+/* Admin-only Agreement PDF Font Size Overrides (10.00px - 16.00px, 0.25px step; default stays 13.2px) */
+.agreement-a4-page.agreement-fs-1000 { font-size: 10px; }
+.agreement-a4-page.agreement-fs-1025 { font-size: 10.25px; }
+.agreement-a4-page.agreement-fs-1050 { font-size: 10.5px; }
+.agreement-a4-page.agreement-fs-1075 { font-size: 10.75px; }
+.agreement-a4-page.agreement-fs-1100 { font-size: 11px; }
+.agreement-a4-page.agreement-fs-1125 { font-size: 11.25px; }
+.agreement-a4-page.agreement-fs-1150 { font-size: 11.5px; }
+.agreement-a4-page.agreement-fs-1175 { font-size: 11.75px; }
+.agreement-a4-page.agreement-fs-1200 { font-size: 12px; }
+.agreement-a4-page.agreement-fs-1225 { font-size: 12.25px; }
+.agreement-a4-page.agreement-fs-1250 { font-size: 12.5px; }
+.agreement-a4-page.agreement-fs-1275 { font-size: 12.75px; }
+.agreement-a4-page.agreement-fs-1300 { font-size: 13px; }
+.agreement-a4-page.agreement-fs-1325 { font-size: 13.25px; }
+.agreement-a4-page.agreement-fs-1350 { font-size: 13.5px; }
+.agreement-a4-page.agreement-fs-1375 { font-size: 13.75px; }
+.agreement-a4-page.agreement-fs-1400 { font-size: 14px; }
+.agreement-a4-page.agreement-fs-1425 { font-size: 14.25px; }
+.agreement-a4-page.agreement-fs-1450 { font-size: 14.5px; }
+.agreement-a4-page.agreement-fs-1475 { font-size: 14.75px; }
+.agreement-a4-page.agreement-fs-1500 { font-size: 15px; }
+.agreement-a4-page.agreement-fs-1525 { font-size: 15.25px; }
+.agreement-a4-page.agreement-fs-1550 { font-size: 15.5px; }
+.agreement-a4-page.agreement-fs-1575 { font-size: 15.75px; }
+.agreement-a4-page.agreement-fs-1600 { font-size: 16px; }
+
+/* Admin-only Agreement PDF Margin Overrides in mm (0.5mm step; defaults: T 10mm, L 10mm, R 10mm, B1-5 18mm, B6 14mm) */
+.agreement-a4-page.agreement-pt-50 { padding-top: 5mm; }
+.agreement-a4-page.agreement-pt-55 { padding-top: 5.5mm; }
+.agreement-a4-page.agreement-pt-60 { padding-top: 6mm; }
+.agreement-a4-page.agreement-pt-65 { padding-top: 6.5mm; }
+.agreement-a4-page.agreement-pt-70 { padding-top: 7mm; }
+.agreement-a4-page.agreement-pt-75 { padding-top: 7.5mm; }
+.agreement-a4-page.agreement-pt-80 { padding-top: 8mm; }
+.agreement-a4-page.agreement-pt-85 { padding-top: 8.5mm; }
+.agreement-a4-page.agreement-pt-90 { padding-top: 9mm; }
+.agreement-a4-page.agreement-pt-95 { padding-top: 9.5mm; }
+.agreement-a4-page.agreement-pt-100 { padding-top: 10mm; }
+.agreement-a4-page.agreement-pt-105 { padding-top: 10.5mm; }
+.agreement-a4-page.agreement-pt-110 { padding-top: 11mm; }
+.agreement-a4-page.agreement-pt-115 { padding-top: 11.5mm; }
+.agreement-a4-page.agreement-pt-120 { padding-top: 12mm; }
+.agreement-a4-page.agreement-pt-125 { padding-top: 12.5mm; }
+.agreement-a4-page.agreement-pt-130 { padding-top: 13mm; }
+.agreement-a4-page.agreement-pt-135 { padding-top: 13.5mm; }
+.agreement-a4-page.agreement-pt-140 { padding-top: 14mm; }
+.agreement-a4-page.agreement-pt-145 { padding-top: 14.5mm; }
+.agreement-a4-page.agreement-pt-150 { padding-top: 15mm; }
+.agreement-a4-page.agreement-pt-155 { padding-top: 15.5mm; }
+.agreement-a4-page.agreement-pt-160 { padding-top: 16mm; }
+.agreement-a4-page.agreement-pt-165 { padding-top: 16.5mm; }
+.agreement-a4-page.agreement-pt-170 { padding-top: 17mm; }
+.agreement-a4-page.agreement-pt-175 { padding-top: 17.5mm; }
+.agreement-a4-page.agreement-pt-180 { padding-top: 18mm; }
+.agreement-a4-page.agreement-pt-185 { padding-top: 18.5mm; }
+.agreement-a4-page.agreement-pt-190 { padding-top: 19mm; }
+.agreement-a4-page.agreement-pt-195 { padding-top: 19.5mm; }
+.agreement-a4-page.agreement-pt-200 { padding-top: 20mm; }
+.agreement-a4-page.agreement-pt-205 { padding-top: 20.5mm; }
+.agreement-a4-page.agreement-pt-210 { padding-top: 21mm; }
+.agreement-a4-page.agreement-pt-215 { padding-top: 21.5mm; }
+.agreement-a4-page.agreement-pt-220 { padding-top: 22mm; }
+.agreement-a4-page.agreement-pt-225 { padding-top: 22.5mm; }
+.agreement-a4-page.agreement-pt-230 { padding-top: 23mm; }
+.agreement-a4-page.agreement-pt-235 { padding-top: 23.5mm; }
+.agreement-a4-page.agreement-pt-240 { padding-top: 24mm; }
+.agreement-a4-page.agreement-pt-245 { padding-top: 24.5mm; }
+.agreement-a4-page.agreement-pt-250 { padding-top: 25mm; }
+.agreement-a4-page.agreement-pt-255 { padding-top: 25.5mm; }
+.agreement-a4-page.agreement-pt-260 { padding-top: 26mm; }
+.agreement-a4-page.agreement-pt-265 { padding-top: 26.5mm; }
+.agreement-a4-page.agreement-pt-270 { padding-top: 27mm; }
+.agreement-a4-page.agreement-pt-275 { padding-top: 27.5mm; }
+.agreement-a4-page.agreement-pt-280 { padding-top: 28mm; }
+.agreement-a4-page.agreement-pt-285 { padding-top: 28.5mm; }
+.agreement-a4-page.agreement-pt-290 { padding-top: 29mm; }
+.agreement-a4-page.agreement-pt-295 { padding-top: 29.5mm; }
+.agreement-a4-page.agreement-pt-300 { padding-top: 30mm; }
+
+.agreement-a4-page.agreement-pl-50 { padding-left: 5mm; }
+.agreement-a4-page.agreement-pl-55 { padding-left: 5.5mm; }
+.agreement-a4-page.agreement-pl-60 { padding-left: 6mm; }
+.agreement-a4-page.agreement-pl-65 { padding-left: 6.5mm; }
+.agreement-a4-page.agreement-pl-70 { padding-left: 7mm; }
+.agreement-a4-page.agreement-pl-75 { padding-left: 7.5mm; }
+.agreement-a4-page.agreement-pl-80 { padding-left: 8mm; }
+.agreement-a4-page.agreement-pl-85 { padding-left: 8.5mm; }
+.agreement-a4-page.agreement-pl-90 { padding-left: 9mm; }
+.agreement-a4-page.agreement-pl-95 { padding-left: 9.5mm; }
+.agreement-a4-page.agreement-pl-100 { padding-left: 10mm; }
+.agreement-a4-page.agreement-pl-105 { padding-left: 10.5mm; }
+.agreement-a4-page.agreement-pl-110 { padding-left: 11mm; }
+.agreement-a4-page.agreement-pl-115 { padding-left: 11.5mm; }
+.agreement-a4-page.agreement-pl-120 { padding-left: 12mm; }
+.agreement-a4-page.agreement-pl-125 { padding-left: 12.5mm; }
+.agreement-a4-page.agreement-pl-130 { padding-left: 13mm; }
+.agreement-a4-page.agreement-pl-135 { padding-left: 13.5mm; }
+.agreement-a4-page.agreement-pl-140 { padding-left: 14mm; }
+.agreement-a4-page.agreement-pl-145 { padding-left: 14.5mm; }
+.agreement-a4-page.agreement-pl-150 { padding-left: 15mm; }
+.agreement-a4-page.agreement-pl-155 { padding-left: 15.5mm; }
+.agreement-a4-page.agreement-pl-160 { padding-left: 16mm; }
+.agreement-a4-page.agreement-pl-165 { padding-left: 16.5mm; }
+.agreement-a4-page.agreement-pl-170 { padding-left: 17mm; }
+.agreement-a4-page.agreement-pl-175 { padding-left: 17.5mm; }
+.agreement-a4-page.agreement-pl-180 { padding-left: 18mm; }
+.agreement-a4-page.agreement-pl-185 { padding-left: 18.5mm; }
+.agreement-a4-page.agreement-pl-190 { padding-left: 19mm; }
+.agreement-a4-page.agreement-pl-195 { padding-left: 19.5mm; }
+.agreement-a4-page.agreement-pl-200 { padding-left: 20mm; }
+.agreement-a4-page.agreement-pl-205 { padding-left: 20.5mm; }
+.agreement-a4-page.agreement-pl-210 { padding-left: 21mm; }
+.agreement-a4-page.agreement-pl-215 { padding-left: 21.5mm; }
+.agreement-a4-page.agreement-pl-220 { padding-left: 22mm; }
+.agreement-a4-page.agreement-pl-225 { padding-left: 22.5mm; }
+.agreement-a4-page.agreement-pl-230 { padding-left: 23mm; }
+.agreement-a4-page.agreement-pl-235 { padding-left: 23.5mm; }
+.agreement-a4-page.agreement-pl-240 { padding-left: 24mm; }
+.agreement-a4-page.agreement-pl-245 { padding-left: 24.5mm; }
+.agreement-a4-page.agreement-pl-250 { padding-left: 25mm; }
+.agreement-a4-page.agreement-pl-255 { padding-left: 25.5mm; }
+.agreement-a4-page.agreement-pl-260 { padding-left: 26mm; }
+.agreement-a4-page.agreement-pl-265 { padding-left: 26.5mm; }
+.agreement-a4-page.agreement-pl-270 { padding-left: 27mm; }
+.agreement-a4-page.agreement-pl-275 { padding-left: 27.5mm; }
+.agreement-a4-page.agreement-pl-280 { padding-left: 28mm; }
+.agreement-a4-page.agreement-pl-285 { padding-left: 28.5mm; }
+.agreement-a4-page.agreement-pl-290 { padding-left: 29mm; }
+.agreement-a4-page.agreement-pl-295 { padding-left: 29.5mm; }
+.agreement-a4-page.agreement-pl-300 { padding-left: 30mm; }
+
+.agreement-a4-page.agreement-pr-50 { padding-right: 5mm; }
+.agreement-a4-page.agreement-pr-55 { padding-right: 5.5mm; }
+.agreement-a4-page.agreement-pr-60 { padding-right: 6mm; }
+.agreement-a4-page.agreement-pr-65 { padding-right: 6.5mm; }
+.agreement-a4-page.agreement-pr-70 { padding-right: 7mm; }
+.agreement-a4-page.agreement-pr-75 { padding-right: 7.5mm; }
+.agreement-a4-page.agreement-pr-80 { padding-right: 8mm; }
+.agreement-a4-page.agreement-pr-85 { padding-right: 8.5mm; }
+.agreement-a4-page.agreement-pr-90 { padding-right: 9mm; }
+.agreement-a4-page.agreement-pr-95 { padding-right: 9.5mm; }
+.agreement-a4-page.agreement-pr-100 { padding-right: 10mm; }
+.agreement-a4-page.agreement-pr-105 { padding-right: 10.5mm; }
+.agreement-a4-page.agreement-pr-110 { padding-right: 11mm; }
+.agreement-a4-page.agreement-pr-115 { padding-right: 11.5mm; }
+.agreement-a4-page.agreement-pr-120 { padding-right: 12mm; }
+.agreement-a4-page.agreement-pr-125 { padding-right: 12.5mm; }
+.agreement-a4-page.agreement-pr-130 { padding-right: 13mm; }
+.agreement-a4-page.agreement-pr-135 { padding-right: 13.5mm; }
+.agreement-a4-page.agreement-pr-140 { padding-right: 14mm; }
+.agreement-a4-page.agreement-pr-145 { padding-right: 14.5mm; }
+.agreement-a4-page.agreement-pr-150 { padding-right: 15mm; }
+.agreement-a4-page.agreement-pr-155 { padding-right: 15.5mm; }
+.agreement-a4-page.agreement-pr-160 { padding-right: 16mm; }
+.agreement-a4-page.agreement-pr-165 { padding-right: 16.5mm; }
+.agreement-a4-page.agreement-pr-170 { padding-right: 17mm; }
+.agreement-a4-page.agreement-pr-175 { padding-right: 17.5mm; }
+.agreement-a4-page.agreement-pr-180 { padding-right: 18mm; }
+.agreement-a4-page.agreement-pr-185 { padding-right: 18.5mm; }
+.agreement-a4-page.agreement-pr-190 { padding-right: 19mm; }
+.agreement-a4-page.agreement-pr-195 { padding-right: 19.5mm; }
+.agreement-a4-page.agreement-pr-200 { padding-right: 20mm; }
+.agreement-a4-page.agreement-pr-205 { padding-right: 20.5mm; }
+.agreement-a4-page.agreement-pr-210 { padding-right: 21mm; }
+.agreement-a4-page.agreement-pr-215 { padding-right: 21.5mm; }
+.agreement-a4-page.agreement-pr-220 { padding-right: 22mm; }
+.agreement-a4-page.agreement-pr-225 { padding-right: 22.5mm; }
+.agreement-a4-page.agreement-pr-230 { padding-right: 23mm; }
+.agreement-a4-page.agreement-pr-235 { padding-right: 23.5mm; }
+.agreement-a4-page.agreement-pr-240 { padding-right: 24mm; }
+.agreement-a4-page.agreement-pr-245 { padding-right: 24.5mm; }
+.agreement-a4-page.agreement-pr-250 { padding-right: 25mm; }
+.agreement-a4-page.agreement-pr-255 { padding-right: 25.5mm; }
+.agreement-a4-page.agreement-pr-260 { padding-right: 26mm; }
+.agreement-a4-page.agreement-pr-265 { padding-right: 26.5mm; }
+.agreement-a4-page.agreement-pr-270 { padding-right: 27mm; }
+.agreement-a4-page.agreement-pr-275 { padding-right: 27.5mm; }
+.agreement-a4-page.agreement-pr-280 { padding-right: 28mm; }
+.agreement-a4-page.agreement-pr-285 { padding-right: 28.5mm; }
+.agreement-a4-page.agreement-pr-290 { padding-right: 29mm; }
+.agreement-a4-page.agreement-pr-295 { padding-right: 29.5mm; }
+.agreement-a4-page.agreement-pr-300 { padding-right: 30mm; }
+
+.agreement-a4-page.agreement-pb-120 { padding-bottom: 12mm; }
+.agreement-a4-page.agreement-pb-125 { padding-bottom: 12.5mm; }
+.agreement-a4-page.agreement-pb-130 { padding-bottom: 13mm; }
+.agreement-a4-page.agreement-pb-135 { padding-bottom: 13.5mm; }
+.agreement-a4-page.agreement-pb-140 { padding-bottom: 14mm; }
+.agreement-a4-page.agreement-pb-145 { padding-bottom: 14.5mm; }
+.agreement-a4-page.agreement-pb-150 { padding-bottom: 15mm; }
+.agreement-a4-page.agreement-pb-155 { padding-bottom: 15.5mm; }
+.agreement-a4-page.agreement-pb-160 { padding-bottom: 16mm; }
+.agreement-a4-page.agreement-pb-165 { padding-bottom: 16.5mm; }
+.agreement-a4-page.agreement-pb-170 { padding-bottom: 17mm; }
+.agreement-a4-page.agreement-pb-175 { padding-bottom: 17.5mm; }
+.agreement-a4-page.agreement-pb-180 { padding-bottom: 18mm; }
+.agreement-a4-page.agreement-pb-185 { padding-bottom: 18.5mm; }
+.agreement-a4-page.agreement-pb-190 { padding-bottom: 19mm; }
+.agreement-a4-page.agreement-pb-195 { padding-bottom: 19.5mm; }
+.agreement-a4-page.agreement-pb-200 { padding-bottom: 20mm; }
+.agreement-a4-page.agreement-pb-205 { padding-bottom: 20.5mm; }
+.agreement-a4-page.agreement-pb-210 { padding-bottom: 21mm; }
+.agreement-a4-page.agreement-pb-215 { padding-bottom: 21.5mm; }
+.agreement-a4-page.agreement-pb-220 { padding-bottom: 22mm; }
+.agreement-a4-page.agreement-pb-225 { padding-bottom: 22.5mm; }
+.agreement-a4-page.agreement-pb-230 { padding-bottom: 23mm; }
+.agreement-a4-page.agreement-pb-235 { padding-bottom: 23.5mm; }
+.agreement-a4-page.agreement-pb-240 { padding-bottom: 24mm; }
+.agreement-a4-page.agreement-pb-245 { padding-bottom: 24.5mm; }
+.agreement-a4-page.agreement-pb-250 { padding-bottom: 25mm; }
+.agreement-a4-page.agreement-pb-255 { padding-bottom: 25.5mm; }
+.agreement-a4-page.agreement-pb-260 { padding-bottom: 26mm; }
+.agreement-a4-page.agreement-pb-265 { padding-bottom: 26.5mm; }
+.agreement-a4-page.agreement-pb-270 { padding-bottom: 27mm; }
+.agreement-a4-page.agreement-pb-275 { padding-bottom: 27.5mm; }
+.agreement-a4-page.agreement-pb-280 { padding-bottom: 28mm; }
+.agreement-a4-page.agreement-pb-285 { padding-bottom: 28.5mm; }
+.agreement-a4-page.agreement-pb-290 { padding-bottom: 29mm; }
+.agreement-a4-page.agreement-pb-295 { padding-bottom: 29.5mm; }
+.agreement-a4-page.agreement-pb-300 { padding-bottom: 30mm; }
+.agreement-a4-page.agreement-pb-305 { padding-bottom: 30.5mm; }
+.agreement-a4-page.agreement-pb-310 { padding-bottom: 31mm; }
+.agreement-a4-page.agreement-pb-315 { padding-bottom: 31.5mm; }
+.agreement-a4-page.agreement-pb-320 { padding-bottom: 32mm; }
+.agreement-a4-page.agreement-pb-325 { padding-bottom: 32.5mm; }
+.agreement-a4-page.agreement-pb-330 { padding-bottom: 33mm; }
+.agreement-a4-page.agreement-pb-335 { padding-bottom: 33.5mm; }
+.agreement-a4-page.agreement-pb-340 { padding-bottom: 34mm; }
+.agreement-a4-page.agreement-pb-345 { padding-bottom: 34.5mm; }
+.agreement-a4-page.agreement-pb-350 { padding-bottom: 35mm; }
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official A4 Sheet Sizing for Screen Preview & PDF Capture */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background-color: #ffffff;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background-color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: avoid;
+    break-after: avoid;
+    overflow: hidden;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .agreement-a4-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden;
+    font-weight: 400;
+    font-synthesis: none !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+  }
+
+  .agreement-a4-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .budget-report-print {
+    padding: 12mm !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .budget-report-print table thead {
+    display: table-header-group;
+  }
+
+  .budget-report-print table tr {
+    break-inside: avoid;
+  }
+}
